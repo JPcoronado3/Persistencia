@@ -12,7 +12,7 @@ import javax.persistence.EntityManager;
 
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
 public class Main {
 
@@ -26,16 +26,16 @@ public class Main {
         // Crear objeto Competitor con email y password
         Competitor c = new Competitor(
                 "Juan",
-                "Perez",
-                25,
+                "Coronado",
+                20,
                 "123456",
-                "3001234567",
+                "3218718343",
                 "Calle 123",
                 "Bogota",
                 "Colombia",
                 false,
-                "juan@example.com",   // 👈 nuevo campo email
-                "1234"                // 👈 nuevo campo password
+                "juan@example.com",   
+                "1234"                
         );
 
         try {

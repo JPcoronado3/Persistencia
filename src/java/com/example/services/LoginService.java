@@ -13,12 +13,10 @@ import javax.ws.rs.*;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
-
 @Path("/login")
 public class LoginService {
 
@@ -35,21 +33,26 @@ public class LoginService {
 
         try {
             TypedQuery<Competitor> q = em.createQuery(
-                "SELECT c FROM Competitor c WHERE c.email = :email AND c.password = :password",
-                Competitor.class
+                    "SELECT c FROM Competitor c WHERE c.email = :email AND c.password = :password",
+                    Competitor.class
             );
+
             q.setParameter("email", credentials.getEmail());
             q.setParameter("password", credentials.getPassword());
 
             List<Competitor> results = q.getResultList();
 
             if (results.isEmpty()) {
-                throw new NotAuthorizedException("Credenciales inválidas");
+                return Response.status(Response.Status.UNAUTHORIZED)
+                        .entity("Credenciales inválidas")
+                        .build();
             }
 
-            Competitor result = results.get(0); // primer coincidencia
-            return Response.ok(result).build();
+            return Response.ok(results.get(0)).build();
 
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Response.status(500).entity("Error en login").build();
         } finally {
             em.close();
         }

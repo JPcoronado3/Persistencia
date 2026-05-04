@@ -9,12 +9,15 @@ import java.io.Serializable;
 import java.util.Date;
 import javax.persistence.*;
 import javax.xml.bind.annotation.XmlRootElement;
+import java.util.Set;
+import javax.persistence.OneToMany;
+import static javax.persistence.CascadeType.ALL;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
-
 @Entity
 @XmlRootElement   // Permite que JAX-RS serialice a JSON/XML
 public class Competitor implements Serializable {
@@ -50,7 +53,8 @@ public class Competitor implements Serializable {
     private String country;
     private boolean winner;
 
-    public Competitor() {}
+    public Competitor() {
+    }
 
     public Competitor(String name, String surname, int age, String telephone,
             String cellphone, String address, String city,
@@ -79,42 +83,119 @@ public class Competitor implements Serializable {
     }
 
     // Getters y Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
+    public String getEmail() {
+        return email;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    public String getSurname() { return surname; }
-    public void setSurname(String surname) { this.surname = surname; }
+    public String getPassword() {
+        return password;
+    }
 
-    public int getAge() { return age; }
-    public void setAge(int age) { this.age = age; }
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
-    public String getTelephone() { return telephone; }
-    public void setTelephone(String telephone) { this.telephone = telephone; }
+    public String getName() {
+        return name;
+    }
 
-    public String getCellphone() { return cellphone; }
-    public void setCellphone(String cellphone) { this.cellphone = cellphone; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public String getAddress() { return address; }
-    public void setAddress(String address) { this.address = address; }
+    public String getSurname() {
+        return surname;
+    }
 
-    public String getCity() { return city; }
-    public void setCity(String city) { this.city = city; }
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
 
-    public String getCountry() { return country; }
-    public void setCountry(String country) { this.country = country; }
+    public int getAge() {
+        return age;
+    }
 
-    public boolean isWinner() { return winner; }
-    public void setWinner(boolean winner) { this.winner = winner; }
+    public void setAge(int age) {
+        this.age = age;
+    }
 
-    public Date getCreatedAt() { return createdAt; }
-    public Date getUpdatedAt() { return updatedAt; }
+    public String getTelephone() {
+        return telephone;
+    }
+
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
+    }
+
+    public String getCellphone() {
+        return cellphone;
+    }
+
+    public void setCellphone(String cellphone) {
+        this.cellphone = cellphone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public boolean isWinner() {
+        return winner;
+    }
+
+    public void setWinner(boolean winner) {
+        this.winner = winner;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    @OneToMany(cascade = ALL, mappedBy = "competitor")
+    private Set<Producto> products;
+
+    @XmlTransient
+    public Set<Producto> getProducts() {
+        return products;
+    }
+
+    public void setProducts(Set<Producto> products) {
+        this.products = products;
+    }
 }

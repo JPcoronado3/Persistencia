@@ -10,7 +10,7 @@ import javax.persistence.Persistence;
 
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
 
 public class PersistenceManager {

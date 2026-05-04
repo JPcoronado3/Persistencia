@@ -10,7 +10,7 @@ import javax.ws.rs.core.Application;
 
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
 
 @ApplicationPath("/api")

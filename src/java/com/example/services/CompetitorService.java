@@ -18,7 +18,7 @@ import javax.ws.rs.core.GenericEntity;
 
 /**
  *
- * @author jdgal
+ * @author juancoronado
  */
 @Path("/competitors")
 public class CompetitorService {
@@ -81,6 +81,30 @@ public class CompetitorService {
             }
 
             return Response.status(500).entity("Error en POST").build();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    @GET
+    @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getById(@PathParam("id") Long id) {
+
+        EntityManager em = PersistenceManager
+                .getInstance()
+                .getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            Competitor c = em.find(Competitor.class, id);
+
+            if (c == null) {
+                return Response.status(404).build();
+            }
+
+            return Response.ok(c).build();
 
         } finally {
             em.close();
